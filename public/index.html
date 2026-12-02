@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171815">
+  <meta name="description" content="Twenty questions. A suspiciously specific personality report. No scientific authority whatsoever.">
+  <title>The Unlicensed Personality Audit</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><strong>UNLICENSED RESEARCH DEPT.</strong><span>FORM 020 / PERSONALITY & OTHER SUSPICIONS</span></div>
+  <main class="shell">
+    <header class="hero">
+      <div class="stamp">PEER REVIEWED<br>BY NOBODY</div>
+      <div class="eyebrow">A highly unofficial assessment</div>
+      <h1>The Unlicensed<br>Personality Audit</h1>
+      <p>Twenty questions. One AI. An frankly unnecessary amount of analysis. Submit your answers and receive a personality report that may be suspiciously specific despite having no professional qualifications whatsoever.</p>
+    </header>
+
+    <div class="notice"><strong>BEFORE YOU CONFESS TO THE INTERNET:</strong> This is an entertainment quiz, not a psychological assessment. Your answers are sent to Google's Gemini API to generate a report. Search history is optional. Do not paste passwords, private messages, full browser exports, identifying details or sensitive information.</div>
+
+    <form id="quizForm">
+      <div class="progress-wrap"><span id="progressLabel">0 / 20 answered</span><span>PROGRESS OF YOUR QUESTIONABLE CHOICES</span></div>
+      <div class="track" id="progressTrack" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div id="progressFill"></div></div>
+      <div class="section-heading"><h2>01 / HOW YOU OPERATE</h2><span>Behavioural evidence</span></div>
+      <div id="group-one"></div>
+      <div class="section-heading"><h2>02 / INTERNET ARCHAEOLOGY</h2><span>Digital footprint</span></div>
+      <div id="group-two"></div>
+      <div class="section-heading"><h2>03 / ADDITIONAL EVIDENCE</h2><span>For no good reason</span></div>
+      <div id="group-three"></div>
+
+      <div class="privacy">
+        <strong>DATA NOTE</strong><br>
+        This project does not save quiz answers or keep a quiz history. When you submit, your answers are sent to this project's backend and then to Google Gemini for one report. Hosting providers may retain request metadata in their logs. Google's handling of API content depends on your API tier and current terms. Read <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google's Gemini API terms</a> before using this publicly.
+        <label class="checkrow"><input type="checkbox" id="consent" required><span>I understand my answers will be sent to Gemini for analysis. I have left out private or sensitive information.</span></label>
+      </div>
+
+      <div class="actions">
+        <span class="small-note">20 QUESTIONS · ABOUT 4 MINUTES · NO ACCOUNT REQUIRED</span>
+        <button class="btn" id="submitBtn" type="submit">Analyse my questionable existence ↗</button>
+      </div>
+      <div class="error" id="errorBox" role="alert"></div>
+    </form>
+
+    <div class="loading" id="loadingBox" aria-live="polite"><div class="spinner"></div><strong>Reviewing the evidence…</strong><p>An algorithm is connecting dots you didn't know were in the same room.</p></div>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="result-head"><div class="eyebrow">FINAL CLASSIFICATION / PROBABLY</div><h2 id="resultTitle">Your result</h2><p id="resultSubtitle"></p></div>
+      <div class="result-body">
+        <section class="result-section"><h3 id="classificationTitle">The diagnosis</h3><p id="openingRead"></p></section>
+        <section class="result-section"><h3>Findings from the investigation</h3><ul class="result-list" id="observations"></ul></section>
+        <section class="result-section"><h3>Unexpected strengths</h3><ul class="result-list" id="strengths"></ul></section>
+        <section class="result-section"><h3>Known system glitches</h3><ul class="result-list" id="glitches"></ul></section>
+        <section class="result-section"><h3>Forecast</h3><p id="prediction"></p></section>
+        <section class="result-section"><div class="verdict" id="verdict"></div></section>
+        <p class="evidence" id="evidenceNote"></p>
+      </div>
+      <div class="result-actions"><button class="btn" type="button" id="copyBtn">Copy report</button><button class="btn secondary" type="button" id="printBtn">Print / save PDF</button><button class="btn secondary" type="button" id="redoBtn">Retake quiz</button></div>
+    </section>
+    <footer><span>THE UNLICENSED PERSONALITY AUDIT / V1.0</span><span>NOT MEDICAL ADVICE. NOT LEGAL ADVICE. NOT EVEN PARTICULARLY GOOD ADVICE.</span></footer>
+  </main>
+</body>
+</html>
