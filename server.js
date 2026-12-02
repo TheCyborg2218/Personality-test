@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const app=express();
 const here=path.dirname(fileURLToPath(import.meta.url));
 const port=Number(process.env.PORT||3000);
-const model=process.env.GEMINI_MODEL||"gemini-3.8-flash";
+const model=process.env.GEMINI_MODEL||"gemini-3.6-flash";
 const apiKey=process.env.GEMINI_API_KEY;
 
 app.disable("x-powered-by");
