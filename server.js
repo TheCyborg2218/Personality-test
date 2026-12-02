@@ -45,6 +45,7 @@ function clean(value,max=1200){
  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").trim().slice(0,max);
 }
 app.post("/api/analyze",limiter,async(req,res)=>{
+ const startedAt=Date.now();
  if(!apiKey)return res.status(503).json({error:"The Gemini API key is not configured. Copy .env.example to .env and add your key."});
  const incoming=req.body?.answers;
  if(!Array.isArray(incoming)||incoming.length!==20)return res.status(400).json({error:"The quiz needs all 20 answer fields."});
@@ -57,8 +58,9 @@ app.post("/api/analyze",limiter,async(req,res)=>{
   const upstream=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
    systemInstruction:{parts:[{text:instructions}]},contents:[{role:"user",parts:[{text:prompt}]}],
    generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema,temperature:0.95,maxOutputTokens:1400}
-  }),signal:AbortSignal.timeout(45000)});
+  }),signal:AbortSignal.timeout(120000)});
   const data=await upstream.json().catch(()=>({}));
+  console.log("Gemini response:",upstream.status,"in",Math.round((Date.now()-startedAt)/1000)+"s");
   if(!upstream.ok){
    if(upstream.status===429)return res.status(429).json({error:"Gemini is rate-limiting requests. Wait a little and try again."});
    console.error("Gemini API error",upstream.status,data?.error?.message||"");
@@ -69,7 +71,8 @@ app.post("/api/analyze",limiter,async(req,res)=>{
   let report;try{report=JSON.parse(text);}catch{return res.status(502).json({error:"The report came back in an unexpected format. Try again."});}
   return res.json({report});
  }catch(error){
-  console.error("Report generation failed:",error.message);
+  console.error("Report generation failed after",Math.round((Date.now()-startedAt)/1000)+"s:",error.name,error.message);
+  if(error.name==="TimeoutError"||error.name==="AbortError")return res.status(504).json({error:"Gemini took longer than two minutes to respond. Its API is unusually slow right now; try again later."});
   return res.status(502).json({error:"The report could not be generated. Try again in a moment."});
  }
 });
