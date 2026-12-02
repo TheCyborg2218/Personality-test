@@ -24,6 +24,14 @@ A cheeky 20-question quiz that sends voluntary answers to Google's Gemini API an
 ## Deployment
 GitHub Pages can host static files, but it cannot run this Node.js backend. Deploy the full project to a Node-capable host and set `GEMINI_API_KEY` as a server-side environment secret. Never put the API key in browser JavaScript or commit your real `.env` file.
 
+## Deploy your own copy
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+
+This repository includes a Render Blueprint in `render.yaml`. Choose **New + → Blueprint**, connect this repository, and provide `GEMINI_API_KEY` as a secret environment variable when prompted. Keep the key private; never add it to frontend files or commit it to GitHub.
+
+The free Render web service may sleep after 15 minutes without traffic, so the first visit after a quiet period can take about a minute to load. Free services are intended for hobby/testing use and have usage limits.
+
 ## Privacy
 Search-history sharing is optional. Participants should paste only a few queries they are comfortable sharing. Do not submit passwords, private messages, identifying details, medical details or other sensitive information. Answers are sent to the app's backend and then to Google Gemini; the app does not save quiz responses in a database. Check Google's current Gemini API data-use terms before making the quiz public.
 
