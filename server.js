@@ -57,7 +57,7 @@ app.post("/api/analyze",limiter,async(req,res)=>{
   const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(apiKey);
   const upstream=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
    systemInstruction:{parts:[{text:instructions}]},contents:[{role:"user",parts:[{text:prompt}]}],
-   generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema,temperature:0.95,maxOutputTokens:1400}
+   generationConfig:{responseMimeType:"application/json",responseJsonSchema:schema,temperature:0.95,maxOutputTokens:3000,thinkingConfig:{thinkingLevel:"MINIMAL"}}
   }),signal:AbortSignal.timeout(120000)});
   const data=await upstream.json().catch(()=>({}));
   console.log("Gemini response:",upstream.status,"in",Math.round((Date.now()-startedAt)/1000)+"s");
