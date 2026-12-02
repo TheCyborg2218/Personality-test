@@ -66,9 +66,24 @@ app.post("/api/analyze",limiter,async(req,res)=>{
    console.error("Gemini API error",upstream.status,data?.error?.message||"");
    return res.status(502).json({error:"Gemini could not complete the report. Check your API key, model access and quota."});
   }
-  const text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+  const candidate=data?.candidates?.[0];
+  const parts=candidate?.content?.parts||[];
+  const text=parts.map(p=>p.text||"").join("").trim();
+  console.log("Gemini output details:",JSON.stringify({
+   finishReason:candidate?.finishReason||null,
+   partCount:parts.length,
+   textLength:text.length,
+   startsWith:text.slice(0,1)||null,
+   endsWith:text.slice(-1)||null,
+   usage:data?.usageMetadata||null
+  }));
   if(!text)return res.status(502).json({error:"Gemini returned an empty report. Try again."});
-  let report;try{report=JSON.parse(text);}catch{return res.status(502).json({error:"The report came back in an unexpected format. Try again."});}
+  let report;
+  try{report=JSON.parse(text);}
+  catch(error){
+   console.error("Gemini JSON parse failure:",error.message,"Output prefix:",text.slice(0,120));
+   return res.status(502).json({error:"Gemini returned text that was not valid JSON. Check the terminal for diagnostic details."});
+  }
   return res.json({report});
  }catch(error){
   console.error("Report generation failed after",Math.round((Date.now()-startedAt)/1000)+"s:",error.name,error.message);
